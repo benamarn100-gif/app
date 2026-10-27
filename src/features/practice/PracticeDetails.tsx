@@ -6,6 +6,7 @@ import {
   Check,
   ExternalLink,
   Languages,
+  Mail,
   ShieldCheck,
   Star,
 } from '@/components/icons';
@@ -246,6 +247,64 @@ export function SourceInfo({
   );
 }
 
+/** Mail an den Betreiber mit allem, was zur Zuordnung nötig ist (Name, Adresse, OSM-Verweis). */
+export function ownerMailto(
+  practice: Practice,
+  kind: 'join' | 'remove',
+  supportEmail: string,
+): string {
+  const ref = practice.sourceUrl?.replace('https://www.openstreetmap.org/', '') ?? practice.id;
+  const where = `${practice.address.street}, ${practice.address.postalCode} ${practice.address.city}`;
+  const subject =
+    kind === 'join'
+      ? `Pilotpraxis: ${practice.name}`
+      : `Eintrag entfernen: ${practice.name} (${ref})`;
+  const body =
+    kind === 'join'
+      ? `Guten Tag,\n\nwir möchten freie Termine über Terminlücke anbieten.\n\nPraxis: ${practice.name}\nAdresse: ${where}\nVerzeichnis: ${ref}\n\nAnsprechperson und Telefon für einen Rückruf:\n\n`
+      : `Guten Tag,\n\nbitte entfernen Sie unseren Eintrag aus Terminlücke.\n\nPraxis: ${practice.name}\nAdresse: ${where}\nVerzeichnis: ${ref}\n\n`;
+  return `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/**
+ * Für Verzeichnis-Praxen: Weg für das Praxisteam, Online-Termine anzubieten oder den Eintrag
+ * entfernen zu lassen (Widerspruch, Datenschutzerklärung Abschnitt 7). Immer „Sie“ – richtet sich
+ * an die Praxis, nicht an Patientinnen und Patienten.
+ */
+export function PracticeOwnerHint({
+  practice,
+  supportEmail,
+}: {
+  practice: Practice;
+  supportEmail: string;
+}) {
+  const styles = useStyles();
+  const { t } = useT();
+  return (
+    <Card tone="muted" testID="practice-owner-hint">
+      <View style={styles.list}>
+        <Text variant="bodyStrong">{t('practice.ownerTitle')}</Text>
+        <Text variant="small" color="textSecondary">
+          {t('practice.ownerBody')}
+        </Text>
+        <View style={styles.ownerActions}>
+          <Button
+            variant="secondary"
+            label={t('practice.ownerJoin')}
+            icon={Mail}
+            onPress={() => void Linking.openURL(ownerMailto(practice, 'join', supportEmail))}
+          />
+          <Button
+            variant="text"
+            label={t('practice.ownerRemove')}
+            onPress={() => void Linking.openURL(ownerMailto(practice, 'remove', supportEmail))}
+          />
+        </View>
+      </View>
+    </Card>
+  );
+}
+
 const useStyles = makeStyles((t) => ({
   table: { gap: t.space.xxs },
   tableRow: { flexDirection: 'row', gap: t.space.sm, paddingVertical: 2 },
@@ -256,4 +315,5 @@ const useStyles = makeStyles((t) => ({
   doctor: { flexDirection: 'row', alignItems: 'center', gap: t.space.sm },
   top: { marginTop: t.space.xs },
   alignStart: { alignSelf: 'flex-start' },
+  ownerActions: { flexDirection: 'row', flexWrap: 'wrap', gap: t.space.xs, marginTop: t.space.xs },
 }));

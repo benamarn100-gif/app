@@ -27,6 +27,7 @@ import {
   useRealtimeSlots,
   useSearchCenter,
 } from '@/data/hooks';
+import { env } from '@/config/env';
 import { makeStyles, useTheme } from '@/design/theme';
 import { isSlotBookable, summarizeSlots } from '@/domain/availability/status';
 import { distanceMeters } from '@/domain/geo/distance';
@@ -47,6 +48,7 @@ import {
   DoctorsList,
   LanguagesAndInsurance,
   OpeningHours,
+  PracticeOwnerHint,
   Reviews,
   ServicesList,
   SourceInfo,
@@ -370,6 +372,9 @@ export function PracticeScreen() {
             <SectionHeader title={t('practice.source')} />
             <SourceInfo practice={practice} lastSyncedAt={lastSyncedAt} />
           </View>
+          {practice.source === 'osm' && env.supportEmail ? (
+            <PracticeOwnerHint practice={practice} supportEmail={env.supportEmail} />
+          ) : null}
         </View>
       </ScrollView>
       {footer ? (

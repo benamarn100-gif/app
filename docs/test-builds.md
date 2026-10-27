@@ -78,3 +78,19 @@ Debug-Schlüssel signiert und bekommt keine EAS Updates; vor einer EAS-Version d
 Profil `preview-backend` (`EXPO_PUBLIC_DATA_MODE=supabase`). Vorher in EAS unter _Environment variables_
 für die Umgebung `preview` setzen: `EXPO_PUBLIC_SUPABASE_URL` und `EXPO_PUBLIC_SUPABASE_ANON_KEY`
 (öffentliche Werte, Sichtbarkeit „Plain text“). Niemals den Service-Role-Key.
+
+## Kontaktangaben in der App (optional, nie im Repository)
+
+In expo.dev → Projekt „mednow“ → **Environment variables** für die Umgebungen `preview` und `production`
+anlegen (Sichtbarkeit „Plain text“ genügt, die Werte stehen ohnehin öffentlich im Impressum):
+
+| Variable                        | Wirkung                                                                                                 |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `EXPO_PUBLIC_SUPPORT_EMAIL`     | Zeigt bei Verzeichnis-Praxen „Ist das Ihre Praxis?“ (Online-Termine anbieten, Eintrag entfernen lassen) |
+| `EXPO_PUBLIC_KONTAKT_NAME`      | Füllt Name im Impressum und in der Datenschutzerklärung der App                                         |
+| `EXPO_PUBLIC_KONTAKT_ANSCHRIFT` | Ladungsfähige Anschrift                                                                                 |
+| `EXPO_PUBLIC_KONTAKT_EMAIL`     | Kontakt-E-Mail                                                                                          |
+| `EXPO_PUBLIC_KONTAKT_TELEFON`   | Telefon                                                                                                 |
+
+Ohne diese Werte bleiben die Platzhalter in den Rechtstexten gelb markiert und der Praxis-Hinweis entfällt.
+Wirksam ab dem nächsten Build.

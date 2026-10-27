@@ -10,6 +10,8 @@ import {
   AccessibilityInfo,
   LanguagesAndInsurance,
   OpeningHours,
+  ownerMailto,
+  PracticeOwnerHint,
   SourceInfo,
 } from '@/features/practice/PracticeDetails';
 import { createTestRepository, renderWithProviders } from '@/test/render';
@@ -79,6 +81,24 @@ describe('Verzeichnis-Praxen (OpenStreetMap)', () => {
     expect(screen.getByText(/bietet ihre Termine \(noch\) nicht über Terminlücke an/)).toBeTruthy();
     fireEvent.press(screen.getByText(/In OpenStreetMap korrigieren/));
     expect(open).toHaveBeenCalledWith('https://www.openstreetmap.org/node/1001');
+    open.mockRestore();
+  });
+
+  it('„Ist das Ihre Praxis?“: Mail mit Name, Adresse und Verzeichnis-Verweis', async () => {
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    await renderWithProviders(
+      <PracticeOwnerHint practice={directoryPractice} supportEmail="kontakt@example.org" />,
+    ).result;
+    expect(screen.getByText('Ist das Ihre Praxis?')).toBeTruthy();
+    fireEvent.press(screen.getByText('Eintrag entfernen lassen'));
+    const url = open.mock.calls[0]![0] as string;
+    expect(url.startsWith('mailto:kontakt@example.org?subject=')).toBe(true);
+    expect(decodeURIComponent(url)).toContain(
+      'Eintrag entfernen: Hausarztpraxis Beispiel (node/1001)',
+    );
+    expect(decodeURIComponent(ownerMailto(directoryPractice, 'join', 'k@example.org'))).toContain(
+      'Adresse: Bahnhofstraße 5, 36037 Fulda',
+    );
     open.mockRestore();
   });
 

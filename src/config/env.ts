@@ -22,6 +22,8 @@ const schema = z.object({
   /** In-App-Käufe (RevenueCat, öffentliche SDK-Schlüssel je Plattform, docs/billing-setup.md) */
   revenueCatIosKey: z.string().min(10).optional(),
   revenueCatAndroidKey: z.string().min(10).optional(),
+  /** Kontaktadresse für Praxen („Ist das Ihre Praxis?“) – über EAS-Umgebungsvariablen, nicht im Repo */
+  supportEmail: z.email().optional(),
 });
 
 export type Env = z.infer<typeof schema>;
@@ -50,6 +52,7 @@ export function parseEnv(source: Record<string, string | undefined>): Env {
     diagnostics: emptyToUndefined(source.EXPO_PUBLIC_DIAGNOSTICS) === '1',
     revenueCatIosKey: emptyToUndefined(source.EXPO_PUBLIC_REVENUECAT_IOS_KEY),
     revenueCatAndroidKey: emptyToUndefined(source.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY),
+    supportEmail: emptyToUndefined(source.EXPO_PUBLIC_SUPPORT_EMAIL),
   });
 }
 
@@ -72,6 +75,7 @@ export const env: Env = parseEnv({
   EXPO_PUBLIC_DIAGNOSTICS: process.env.EXPO_PUBLIC_DIAGNOSTICS || testChannel,
   EXPO_PUBLIC_REVENUECAT_IOS_KEY: process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY,
   EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY,
+  EXPO_PUBLIC_SUPPORT_EMAIL: process.env.EXPO_PUBLIC_SUPPORT_EMAIL,
 });
 
 export const demoCity = resolveCity(env.demoCity);
