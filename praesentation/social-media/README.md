@@ -1,12 +1,11 @@
 # Präsentation: Welchen Einfluss hat Social Media auf mich und auf unsere Gesellschaft?
 
-Henos Amha · Klasse 11WG · Datenverarbeitung · 15 Minuten · 16 Folien
+Henos Amha · Klasse 11WG · Datenverarbeitung · 27.11.2026 · 15 Minuten · 16 Folien
 
 Datei: `Social-Media-Praesentation_Henos-Amha_11WG.pptx` (PowerPoint, 16:9, mit Sprechernotizen und Animationen)
 
 ## Vor dem Vortrag eintragen
 
-- Folie 1: `[Datum]`
 - Folie 2: `[X] Stunden` und `[Y]-mal`: deine echte Bildschirmzeit und wie oft du das Handy entsperrst (Handy: Einstellungen → Bildschirmzeit bzw. Digital Wellbeing)
 
 ## Zeitplan (Summe 15:00)
